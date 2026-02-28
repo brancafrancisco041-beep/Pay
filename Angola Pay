@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AngolaPay Intermediação | Pagamentos Internacionais Seguros</title>
+    <meta name="description" content="Serviço profissional de intermediação de pagamentos internacionais em Angola.">
+    
+    <!-- Fonte Google: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Ícones FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- Variáveis de Design --- */
+        :root {
+            --primary-color: #0f2c59; /* Azul Profundo */
+            --secondary-color: #1e4b8a; /* Azul Médio */
+            --accent-color: #27ae60; /* Verde */
+            --text-dark: #1a1a1a;
+            --text-gray: #555555;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --warning: #e74c3c; 
+            --max-width: 1200px;
+            --border-radius: 8px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --transition: all 0.3s ease;
+        }
+
+        /* --- Reset Básico --- */
+        html { scroll-behavior: smooth; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-dark); line-height: 1.6; background-color: var(--white); }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- Utilitários --- */
+        .container { max-width: var(--max-width); margin: 0 auto; padding: 0 20px; }
+        .section-title { text-align: center; margin-bottom: 3rem; }
+        .section-title h2 { font-size: 2.2rem; color: var(--primary-color); margin-bottom: 10px; }
+        .section-title p { color: var(--text-gray); font-size: 1.1rem; max-width: 600px; margin: 0 auto; }
+        
+        /* Botões */
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; font-weight: 600; transition: var(--transition); cursor: pointer; border: none; text-align: center; }
+        .btn-primary { background-color: var(--accent-color); color: var(--white); }
+        .btn-primary:hover { background-color: #219150; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3); }
+        .btn-outline { border: 2px solid var(--white); color: var(--white); background: transparent; }
+        .btn-outline:hover { background: var(--white); color: var(--primary-color); }
+        .btn-whatsapp { background-color: #25D366; color: white; display: inline-flex; align-items: center; gap: 10px; }
+        .btn-whatsapp:hover { background-color: #1ebc57; }
+
+        /* --- Header & Navegação --- */
+        header { background-color: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 80px; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); display: flex; align-items: center; gap: 10px; }
+        .logo i { color: var(--accent-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 500; color: var(--text-dark); transition: var(--transition); }
+        .nav-links a:hover { color: var(--accent-color); }
+        .cta-header { display: none; }
+        .menu-toggle { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* --- Hero Section --- */
+        .hero { background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%); color: var(--white); padding: 100px 0 80px; text-align: center; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero p { font-size: 1.25rem; margin-bottom: 40px; opacity: 0.9; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .hero-badges { display: flex; justify-content: center; gap: 20px; margin-top: 40px; flex-wrap: wrap; }
+        .badge { background: rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 4px; font-size: 0.9rem; display: flex; align-items: center; gap: 8px; }
+
+        /* --- Como Funciona --- */
+        .how-it-works { padding: 80px 0; background-color: var(--bg-light); }
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .step-card { background: var(--white); padding: 30px; border-radius: var(--border-radius); text-align: center; box-shadow: var(--shadow); position: relative; }
+        .step-number { background-color: var(--primary-color); color: var(--white); width: 40px; height: 40px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-weight: 700; margin: 0 auto 20px; }
+        .step-card i { font-size: 2rem; color: var(--accent-color); margin-bottom: 20px; }
+        .step-card h3 { margin-bottom: 15px; font-size: 1.2rem; }
+        .step-card p { font-size: 0.95rem; color: var(--text-gray); }
+
+        /* --- Serviços --- */
+        .services { padding: 80px 0; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; }
+        .service-card { border: 1px solid #eee; border-radius: var(--border-radius); padding: 30px; transition: var(--transition); }
+        .service-card:hover { border-color: var(--accent-color); transform: translateY(-5px); box-shadow: var(--shadow); }
+        .service-card h3 { display: flex; align-items: center; gap: 10px; margin-bottom: 15px; color: var(--primary-color); }
+        .service-card i { color: var(--accent-color); }
+        .service-card p { color: var(--text-gray); font-size: 0.95rem; }
+
+        /* --- Segurança --- */
+        .security { padding: 80px 0; background-color: #f0f4f8; border-top: 1px solid #e1e4e8; border-bottom: 1px solid #e1e4e8; }
+        .security-content { display: flex; flex-direction: column; gap: 30px; background: var(--white); padding: 40px; border-radius: var(--border-radius); box-shadow: var(--shadow); border-left: 5px solid var(--warning); }
+        .security-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .security-item { display: flex; align-items: flex-start; gap: 15px; }
+        .security-item i { color: var(--warning); font-size: 1.2rem; margin-top: 5px; }
+        .security-item h4 { margin-bottom: 5px; color: var(--primary-color); }
+        .security-item p { font-size: 0.9rem; color: var(--text-gray); }
+
+        /* --- Sobre --- */
+        .about { padding: 80px 0; }
+        .about-wrapper { display: flex; align-items: center; gap: 50px; flex-wrap: wrap; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { width: 100%; border-radius: var(--border-radius); box-shadow: var(--shadow); }
+        .about-text { flex: 1; min-width: 300px; }
+        .about-text h2 { color: var(--primary-color); margin-bottom: 20px; font-size: 2.2rem; }
+        .check-list li { margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .check-list i { color: var(--accent-color); }
+
+        /* --- Termos & Privacidade --- */
+        .terms-section { padding: 80px 0; background-color: var(--bg-light); }
+        .terms-box { background: var(--white); padding: 40px; border-radius: var(--border-radius); max-width: 900px; margin: 0 auto; margin-bottom: 40px; }
+        .terms-box h3 { margin-top: 20px; margin-bottom: 10px; color: var(--primary-color); }
+        .terms-box p { font-size: 0.95rem; color: var(--text-gray); margin-bottom: 10px; }
+
+        /* --- Contactos --- */
+        .contact { padding: 80px 0; text-align: center; }
+        .contact-card { background: var(--primary-color); color: var(--white); border-radius: var(--border-radius); padding: 50px; max-width: 800px; margin: 0 auto; }
+        .contact-card h2 { margin-bottom: 20px; }
+        .contact-card p { margin-bottom: 30px; font-size: 1.1rem; opacity: 0.9; }
+        .contact-info { display: flex; justify-content: center; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+        .contact-item { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+        .contact-item i { font-size: 1.5rem; color: var(--accent-color); }
+        .contact-item a:hover { text-decoration: underline; color: var(--accent-color); }
+
+        /* --- Footer --- */
+        footer { background-color: #0b2142; color: #ccc; padding: 50px 0 20px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-col h4 { color: var(--white); margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col ul li a:hover { color: var(--accent-color); }
+        
+        /* Estilo para ícones sociais no footer */
+        .social-icons a {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-right: 15px;
+            transition: var(--transition);
+        }
+        .social-icons a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom { text-align: center; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px; font-size: 0.9rem; }
+
+        /* --- Responsividade --- */
+        @media (min-width: 768px) {
+            .cta-header { display: block; }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            .nav-links { display: none; }
+            .menu-toggle { display: block; }
+            .about-wrapper { flex-direction: column-reverse; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <!-- Link para o topo (Início) -->
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    AngolaPay
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#como-funciona">Como Funciona</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#seguranca">Segurança</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#contactos">Contactos</a></li>
+                </ul>
+                <div class="cta-header">
+                    <!-- NOVO WHATSAPP NO HEADER -->
+                    <a href="https://wa.me/244952034126" class="btn btn-primary" target="_blank">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                </div>
+                <div class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            <h1>Pagamentos Internacionais<br>Sem Fronteiras em Angola</h1>
+            <p>Pague assinaturas, cursos e serviços digitais em Kwanza.<br>Nós fazemos a intermediação de forma segura, rápida e transparente.</p>
+            <div class="hero-btns">
+                <!-- NOVO WHATSAPP NO HERO -->
+                <a href="https://wa.me/244952034126?text=Olá, gostaria de solicitar um pagamento internacional." class="btn btn-primary btn-lg" style="padding: 15px 40px; font-size: 1.1rem;">
+                    Solicitar Pagamento Agora
+                </a>
+                <a href="#como-funciona" class="btn btn-outline" style="margin-left: 10px;">
+                    Entender o Processo
+                </a>
+            </div>
+            
+            <div class="hero-badges">
+                <div class="badge"><i class="fa-solid fa-check-circle"></i> Paga em Kwanza</div>
+                <div class="badge"><i class="fa-solid fa-lock"></i> 100% Seguro</div>
+                <div class="badge"><i class="fa-solid fa-bolt"></i> Rápido</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Como Funciona Nosso Serviço</h2>
+                <p>O processo é simples. Você paga em Kwanza e nós realizamos o pagamento internacional em seu nome.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <h3>Solicite no Site</h3>
+                    <p>Clique no botão de WhatsApp e informe o serviço que deseja pagar (Netflix, Udemy, etc).</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h3>Orçamento</h3>
+                    <p>Receba o valor total em Kwanza + taxa de serviço. Confirme se está de acordo.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+                    <h3>Pagamento Local</h3>
+                    <p>Faça a transferência ou pagamento em Kwanza para os nossos dados bancários locais.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <i class="fa-solid fa-receipt"></i>
+                    <h3>Comprovativo</h3>
+                    <p>Após a compensação, nós pagamos internacionalmente e enviamos o comprovativo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços -->
+    <section id="servicos" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>O que podemos pagar para si?</h2>
+                <p>Intermediação para diversos tipos de serviços digitais e compras online.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-tv"></i> Assinaturas</h3>
+                    <p>Netflix, Spotify, YouTube Premium, Amazon Prime, Canva Pro e Adobe.</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Cursos</h3>
+                    <p>Udemy, Coursera, Hotmart, Eduzz e plataformas de cursos internacionais.</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-cart-shopping"></i> Importações</h3>
+                    <p>Apoio na compra de produtos digitais, software ou pequenas importações em sites como Amazon/AliExpress.</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fa-solid fa-globe"></i> Serviços Online</h3>
+                    <p>Hospedagem de sites, domínios, ferramentas de trabalho e assinaturas SaaS.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Segurança & Confiança -->
+    <section id="seguranca" class="security">
+        <div class="container">
+            <div class="section-title">
+                <h2>Segurança é a Nossa Prioridade</h2>
+                <p>Saiba exatamente como protegemos os seus dados e a sua conta.</p>
+            </div>
+
+            <div class="security-content">
+                <div class="security-grid">
+                    <div class="security-item">
+                        <i class="fa-solid fa-ban"></i>
+                        <div>
+                            <h4>Não Pedimos Senhas</h4>
+                            <p>Nunca solicitamos o login ou senha da sua conta. O acesso é feito apenas por si.</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <i class="fa-solid fa-credit-card"></i>
+                        <div>
+                            <h4>Sem Compartilhamento de Cartão</h4>
+                            <p>Não vendemos, alugamos ou emprestamos cartões. Fazemos o pagamento direto na plataforma.</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <i class="fa-solid fa-hand-holding-dollar"></i>
+                        <div>
+                            <h4>Intermediação Transparente</h4>
+                            <p>Você paga a taxa de serviço claramente informada antes da transação.</p>
+                        </div>
+                    </div>
+                    <div class="security-item">
+                        <i class="fa-solid fa-shield-virus"></i>
+                        <div>
+                            <h4>Proteção de Dados</h4>
+                            <p>Seus dados pessoais são utilizados apenas para a emissão do comprovativo fiscal.</p>
+                        </div>
+                    </div>
+                </div>
+                <p style="margin-top: 20px; font-size: 0.9rem; color: var(--warning); text-align: center;">
+                    <i class="fa-solid fa-triangle-exclamation"></i> <strong>Atenção:</strong> Desconfie de empresas que pedem sua senha. A AngolaPay apenas processa o pagamento.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Nós -->
+    <section id="sobre" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-image">
+                    <!-- Imagem genérica profissional -->
+                    <img src="https://picsum.photos/seed/finance/600/400" alt="Equipe profissional trabalhando">
+                </div>
+                <div class="about-text">
+                    <h2>Conectando Angola ao Mundo</h2>
+                    <p>A AngolaPay nasceu da necessidade de facilitar a vida de angolanos que enfrentam barreiras para pagar serviços online em moeda estrangeira.</p>
+                    <br>
+                    <p>A nossa missão é oferecer uma ponte segura, acessível e humana para que ninguém fique privado de conhecimento, entretenimento ou ferramentas de trabalho por falta de meios de pagamento internacionais.</p>
+                    <br>
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-check"></i> Atendimento 100% Humano via WhatsApp</li>
+                        <li><i class="fa-solid fa-check"></i> Taxas competitivas e justas</li>
+                        <li><i class="fa-solid fa-check"></i> Agilidade no processamento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Termos e Condições & Privacidade -->
+    <section id="termos" class="terms-section">
+        <div class="container">
+            <div class="terms-box">
+                <h2>Termos e Condições do Serviço</h2>
+                <p>Ao utilizar os nossos serviços, você concorda com os seguintes termos:</p>
+                <br>
+                <h3>1. Taxas de Serviço</h3>
+                <p>Cobramos uma taxa de serviço (ex: 10%) sobre o valor do câmbio do dia para cobrir custos operacionais. O valor é sempre informado antes do pagamento.</p>
+                
+                <h3>2. Prazos</h3>
+                <p>Os pagamentos são processados em horário comercial (Segunda a Sexta, das 08h às 18h). Pedidos feitos fora deste horário serão atendidos no próximo dia útil.</p>
+                
+                <h3>3. Cancelamentos</h3>
+                <p>Após o pagamento internacional ser efetuado, não é possível o reembolso, salvo em casos de erro técnico comprovado pela plataforma receptora.</p>
+                
+                <h3>4. Responsabilidade</h3>
+                <p>A AngolaPay é apenas uma intermediária. Não somos responsáveis pelo conteúdo ou qualidade do serviço que está a ser pago, apenas pela execução correta do pagamento.</p>
+            </div>
+
+            <div class="terms-box" id="privacidade">
+                <h2>Política de Privacidade</h2>
+                <p>Na AngolaPay, a sua privacidade é fundamental:</p>
+                <br>
+                <h3>1. Coleta de Dados</h3>
+                <p>Solicitamos apenas os dados estritamente necessários para processar o pagamento (Nome, Email e detalhes da fatura a pagar).</p>
+                
+                <h3>2. Uso das Informações</h3>
+                <p>Os dados são usados exclusivamente para a execução do serviço solicitado e envio de comprovativos.</p>
+                
+                <h3>3. Segurança</h3>
+                <p>Não armazenamos dados bancários dos clientes, nem senhas de contas digitais. O pagamento é realizado internamente.</p>
+                
+                <h3>4. Compartilhamento</h3>
+                <p>Não vendemos, alugamos ou partilhamos os seus dados pessoais com terceiros sem o seu consentimento expresso.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contactos -->
+    <section id="contactos" class="contact">
+        <div class="container">
+            <div class="contact-card">
+                <h2>Pronto para pagar?</h2>
+                <p>Não perca tempo. Entre em contacto connosco agora mesmo e resolva o seu pagamento em minutos.</p>
+                <!-- NOVO WHATSAPP NO BOTÃO PRINCIPAL -->
+                <a href="https://wa.me/244952034126?text=Olá, gostaria de saber mais sobre os serviços da AngolaPay." class="btn btn-primary btn-lg" style="padding: 15px 50px; font-size: 1.2rem; background-color: #fff; color: var(--primary-color);">
+                    <i class="fa-brands fa-whatsapp"></i> Iniciar Conversa
+                </a>
+
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span>+244 952 034 126</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>suporte@angolapay.ao</span>
+                    </div>
+                    <!-- FACEBOOK ADICIONADO AQUI -->
+                    <div class="contact-item">
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <a href="https://www.facebook.com/profile.php?id=61588411655137" target="_blank">Siga-nos no Facebook</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>AngolaPay</h4>
+                    <p>Intermediação de pagamentos internacional com confiança e segurança.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Rápidos</h4>
+                    <ul>
+                        <li><a href="#">Início</a></li>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#termos">Termos de Uso</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#privacidade">Política de Privacidade</a></li>
+                        <li><a href="#termos">Termos e Condições</a></li>
+                    </ul>
+                </div>
+                <!-- NOVA COLUNA DE REDES SOCIAIS NO FOOTER -->
+                <div class="footer-col">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-icons">
+                        <a href="https://www.facebook.com/profile.php?id=61588411655137" target="_blank" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://wa.me/244952034126" target="_blank" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 AngolaPay Intermediação. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
